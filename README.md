@@ -288,9 +288,16 @@ trace = handler.to_trace()
 ```python
 from agentguard.sanitizer import AgentTraceSanitizer
 
-sanitizer = AgentTraceSanitizer(mask_credentials=True, max_payload_bytes=4096)
-clean_trace = sanitizer.sanitize_trace(trace)
+sanitizer = AgentTraceSanitizer(max_string_length=4096)
+clean_trace, redaction_count = sanitizer.sanitize(trace)
 ```
+
+Sanitization applies the recognized credential patterns, path defanging, and
+string-length limit to prompts, responses, tool arguments/outputs, tool errors,
+and nested metadata values. It returns a deep copy and records the count in
+`clean_trace.metadata["redaction_count"]`; the input trace is preserved.
+Identifiers and dictionary keys are preserved. This pattern-based sanitizer
+does not guarantee detection of every credential format.
 
 ---
 
