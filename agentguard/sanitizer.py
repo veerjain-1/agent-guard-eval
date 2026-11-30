@@ -52,9 +52,16 @@ class AgentTraceSanitizer:
             clean_trace.final_response = clean_resp
             redaction_count += count
 
+        clean_trace.metadata, count = self._clean_object(clean_trace.metadata)
+        redaction_count += count
+
         # Sanitize tool calls
         clean_tool_calls: list[ToolCall] = []
         for call in clean_trace.tool_calls:
+            if call.error is not None:
+                call.error, error_count = self._clean_string(call.error)
+                redaction_count += error_count
+
             clean_args, arg_count = self._clean_object(call.arguments)
             redaction_count += arg_count
 
