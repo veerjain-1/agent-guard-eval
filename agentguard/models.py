@@ -21,7 +21,7 @@ class ToolCall(BaseModel):
     arguments: dict[str, Any] = Field(default_factory=dict)
     output: Any | None = None
     error: str | None = None
-    duration_ms: float | None = None
+    duration_ms: float | None = Field(default=None, ge=0, allow_inf_nan=False)
 
 
 class AgentTrace(BaseModel):

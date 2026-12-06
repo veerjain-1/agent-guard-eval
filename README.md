@@ -330,6 +330,11 @@ does not guarantee detection of every credential format.
 
 ---
 
+Tool-call `duration_ms`, when supplied, must be finite and nonnegative. Zero,
+omitted values, and `null` remain valid. Negative values, NaN, and infinity are
+invalid trace data: the CLI exits with code 2 before writing a report, so they
+cannot subtract from or invalidate the cumulative SLA calculation.
+
 ## 🧪 Testing & Linting
 
 Run the test suite with pytest:
