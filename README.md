@@ -127,9 +127,15 @@ agentguard evaluate examples/trace_valid.json -s examples/tool_schemas.json
 agentguard evaluate examples/trace_vulnerable.json --fail-on HIGH
 ```
 
-### 2. Export CI/CD Reports (HTML, JUnit & SARIF)
+### 2. Export CI/CD Reports (JSON, HTML, JUnit & SARIF)
 
 ```bash
+# Export the complete EvaluationResult for scripts (stdout is JSON only)
+agentguard evaluate examples/trace_valid.json --format json
+
+# Save structured results as UTF-8 JSON
+agentguard evaluate examples/trace_valid.json --format json -o evaluation.json
+
 # Generate standalone interactive HTML dashboard report
 agentguard evaluate examples/trace_vulnerable.json --format html -o report.html
 
@@ -139,6 +145,11 @@ agentguard evaluate examples/trace_vulnerable.json --format junit -o results.xml
 # Generate SARIF for GitHub Code Scanning
 agentguard evaluate examples/trace_vulnerable.json --format sarif -o findings.sarif
 ```
+
+JSON reports include check counts, findings with severities/details, and evaluation
+runtime. The existing exit policy applies: `0` when no finding reaches `--fail-on`,
+`1` when the threshold is reached, and `2` for invalid input. A report can have
+`passed: false` while the command exits `0` under a higher failure threshold.
 
 ### 3. Compare Traces & Audit Regressions (`agentguard diff`)
 
