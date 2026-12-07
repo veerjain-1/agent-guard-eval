@@ -36,7 +36,7 @@ def cli():
 @click.option(
     "--format",
     "report_format",
-    type=click.Choice(["console", "junit", "sarif", "html"], case_sensitive=False),
+    type=click.Choice(["console", "junit", "sarif", "html", "json"], case_sensitive=False),
     default="console",
     help="Output report format (default: console).",
 )
@@ -120,6 +120,14 @@ def evaluate_cmd(
             click.echo(f"Interactive HTML report written to {output}")
         else:
             click.echo(html_content)
+
+    elif report_format == "json":
+        json_content = result.model_dump_json(indent=2)
+        if output:
+            output.write_text(json_content, encoding="utf-8")
+            click.echo(f"JSON report written to {output}")
+        else:
+            click.echo(json_content)
 
     # Determine exit code based on --fail-on
     severity_order = {
