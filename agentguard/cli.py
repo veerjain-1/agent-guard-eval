@@ -7,6 +7,7 @@ from pathlib import Path
 import click
 from rich.console import Console
 
+from agentguard._version import __version__
 from agentguard.diff import (
     TraceDiffEngine,
     render_diff_console,
@@ -24,7 +25,7 @@ from agentguard.sanitizer import AgentTraceSanitizer
 
 
 @click.group()
-@click.version_option(version="0.2.0", prog_name="agentguard")
+@click.version_option(version=__version__, prog_name="agentguard")
 def cli():
     """AgentGuard: Deterministic Security & Reliability Evaluation Framework for AI Agents."""
 

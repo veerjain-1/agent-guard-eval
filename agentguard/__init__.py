@@ -1,5 +1,6 @@
 """AgentGuard: Deterministic Security & Reliability Evaluation Framework for AI Agents."""
 
+from agentguard._version import __version__ as __version__
 from agentguard.diff import (
     DiffSummary,
     TraceDiffEngine,
@@ -33,8 +34,6 @@ from agentguard.runtime import (
     InterceptDecision,
     RuntimeMode,
 )
-
-__version__ = "0.2.0"
 
 __all__ = [
     "AgentGuardBlockedException",
