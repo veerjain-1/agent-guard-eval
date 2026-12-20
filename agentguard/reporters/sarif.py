@@ -3,6 +3,7 @@
 import json
 from typing import Any
 
+from agentguard._version import __version__
 from agentguard.models import EvaluationResult, Severity
 
 
@@ -56,7 +57,7 @@ def render_sarif_report(result: EvaluationResult) -> str:
                     "driver": {
                         "name": "AgentGuard",
                         "informationUri": "https://github.com/veerjain-1/agent-guard-eval",
-                        "version": "0.1.0",
+                        "version": __version__,
                         "rules": [
                             {
                                 "id": "AG-001",
