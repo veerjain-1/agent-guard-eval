@@ -98,3 +98,12 @@ def test_cli_junit_report_with_markup_in_tool_name(tmp_path):
     assert outcome.exit_code == 1
     root = ElementTree.fromstring(report.read_bytes())
     assert any(tool in failure.text for failure in root.findall(".//failure"))
+
+
+@pytest.mark.parametrize("whitespace", ["\t", "\n", "\r", "\r\n"])
+def test_attribute_whitespace_round_trips(result, whitespace):
+    result.session_id = f"before{whitespace}after"
+    result.findings[0].message = f"first{whitespace}second"
+    root = ElementTree.fromstring(render_junit_report(result))
+    assert root.attrib["name"] == f"agentguard.{result.session_id}"
+    assert root.find(".//failure").attrib["message"] == result.findings[0].message

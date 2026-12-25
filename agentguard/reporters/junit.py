@@ -15,6 +15,11 @@ def _escape_xml(text: str) -> str:
     return html.escape(_INVALID_XML_CHARACTERS.sub("\ufffd", text))
 
 
+def _escape_attribute(text: str) -> str:
+    """Preserve whitespace otherwise normalized by XML attribute parsing."""
+    return _escape_xml(text).replace("\t", "&#9;").replace("\n", "&#10;").replace("\r", "&#13;")
+
+
 def render_junit_report(result: EvaluationResult) -> str:
     """Generates standard JUnit XML string from EvaluationResult."""
     testsuite_name = f"agentguard.{result.session_id}"
@@ -24,7 +29,7 @@ def render_junit_report(result: EvaluationResult) -> str:
 
     lines: list[str] = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        f'<testsuite name="{_escape_xml(testsuite_name)}" tests="{tests_count}" failures="{failures_count}" errors="0" time="{time_sec:.3f}">',
+        f'<testsuite name="{_escape_attribute(testsuite_name)}" tests="{tests_count}" failures="{failures_count}" errors="0" time="{time_sec:.3f}">',
     ]
 
     # Map findings by rule prefix
@@ -55,7 +60,7 @@ def render_junit_report(result: EvaluationResult) -> str:
                 details = _escape_xml(str(rf.details))
                 tool = _escape_xml(str(rf.tool_name))
                 lines.append(
-                    f'    <failure message="{msg}" type="{rf.severity.value}">'
+                    f'    <failure message="{_escape_attribute(rf.message)}" type="{rf.severity.value}">'
                     f"{msg}\nDetails: {details}\nStep: {rf.step_id}\nTool: {tool}"
                     f"</failure>"
                 )
